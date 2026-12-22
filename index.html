@@ -53,17 +53,29 @@
   .product-preview.donker .weergave-toggle button{ color:#a8ada9; }
   .weergave-toggle button.actief{ background:#fff; color:var(--text); }
   .product-preview.donker .weergave-toggle button.actief{ background:#2c3134; color:#f2f3f1; }
-  .tegel-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:14px; }
-  .tegel{ border-radius:12px; padding:18px 16px; transition:background .2s ease; position:relative; }
-  .tegel-badge-preview{ position:absolute; top:10px; right:10px; background:#e5484d; color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; border-radius:20px; display:flex; align-items:center; justify-content:center; padding:0 5px; }
-  .tegel-badge-preview.uitroep{ right:34px; }
+  .tegel-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; }
+  .tegel{ border-radius:16px; padding:22px 20px; transition:background .2s ease; position:relative; display:flex; flex-direction:column; gap:14px; min-height:112px; }
+  .tegel-badge-preview{ position:absolute; top:12px; right:12px; background:#e5484d; color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; border-radius:20px; display:flex; align-items:center; justify-content:center; padding:0 5px; }
+  .tegel-badge-preview.uitroep{ right:36px; }
   .product-preview.donker .tegel{ background:#262723; }
   .product-preview.licht .tegel{ background:#ffffff; border:1px solid var(--border); }
-  .tegel-icon{ width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
-  .tegel svg{ width:19px; height:19px; stroke-width:1.7; fill:none; }
-  .tegel-naam{ font-size:13.5px; font-weight:600; }
+  .tegel-icon{ width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+  .tegel svg{ width:24px; height:24px; stroke-width:1.6; fill:none; }
+  .tegel-status{ font-size:11px; font-weight:600; margin-top:-6px; }
+  .tegel-status.zichtbaar{ color:#e08e0b; }
+  .tegel-status.verborgen-status{ color:#9a6a1f; }
+  .product-preview.donker .tegel-status.verborgen-status{ color:#c99a52; }
+  .tegel-naam{ font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; }
   .product-preview.donker .tegel-naam{ color:#f0f1ee; }
   .product-preview.licht .tegel-naam{ color:var(--text); }
+  .omgeving-preview{ display:flex; gap:2px; padding:3px; border-radius:8px; }
+  .product-preview.licht .omgeving-preview{ background:#fff; border:1px solid var(--border); }
+  .product-preview.donker .omgeving-preview{ background:#15181a; border:1px solid #2c3134; }
+  .omgeving-preview button{ border:none; background:transparent; font-size:12px; font-weight:600; padding:7px 14px; border-radius:6px; cursor:pointer; font-family:'Inter',sans-serif; white-space:nowrap; color:var(--text-soft); }
+  .product-preview.donker .omgeving-preview button{ color:#a8ada9; }
+  .omgeving-preview button.actief{ background:#f9a11b; color:#fff; }
+  .product-preview-top{ flex-wrap:wrap; gap:12px; }
+  @media (max-width:640px){ .omgeving-preview{ order:3; width:100%; } .omgeving-preview button{ flex:1; } }
 
   .sectie{ padding:88px 0; }
   .sectie-kop{ max-width:600px; margin-bottom:48px; }
@@ -211,20 +223,16 @@
         <div class="product-preview-dots">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
         </div>
+        <div class="omgeving-preview" id="omgevingPreview">
+          <button id="btnMedewerkers" class="actief" onclick="zetOmgeving('frontend')">Medewerkers-app</button>
+          <button id="btnBeheer" onclick="zetOmgeving('backend')">Beheerdersdashboard</button>
+        </div>
         <div class="weergave-toggle">
           <button id="btnLicht" class="actief" onclick="zetWeergave('licht')">☀️ Licht</button>
           <button id="btnDonker" onclick="zetWeergave('donker')">🌙 Donker</button>
         </div>
       </div>
-      <div class="tegel-grid">
-        <div class="tegel"><span class="tegel-badge-preview uitroep">!</span><span class="tegel-badge-preview">3</span><div class="tegel-icon" style="background:#2f6f5e33; color:#2f6f5e;"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div class="tegel-naam">Mijn Acties</div></div>
-        <div class="tegel"><div class="tegel-icon" style="background:#c0392b33; color:#c0392b;"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L14.7 3.86a2 2 0 00-3.4 0z"/></svg></div><div class="tegel-naam">Meldingen</div></div>
-        <div class="tegel"><div class="tegel-icon" style="background:#c0392b33; color:#c0392b;"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 2L1 21h22L12 2z"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="tegel-naam">Incidenten</div></div>
-        <div class="tegel"><div class="tegel-icon" style="background:#f7b50033; color:#b57a10;"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div class="tegel-naam">WPI</div></div>
-        <div class="tegel"><div class="tegel-icon" style="background:#2f6f5e33; color:#2f6f5e;"><svg viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4a1 1 0 011-1h6a1 1 0 011 1v3"/></svg></div><div class="tegel-naam">Toolboxen</div></div>
-        <div class="tegel"><div class="tegel-icon" style="background:#f7b50033; color:#b57a10;"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg></div><div class="tegel-naam">Opleidingen</div></div>
-        <div class="tegel"><div class="tegel-icon" style="background:#c0392b33; color:#c0392b;"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="17" rx="2"/></svg></div><div class="tegel-naam">Keuringen</div></div>
-      </div>
+      <div class="tegel-grid" id="previewTegels"></div>
     </div>
   </div>
 </section>
@@ -279,7 +287,7 @@
       <div class="verschil-kol nieuw">
         <h3>Met AppVoorVeiligheid</h3>
         <div class="verschil-item">✓ Eén systeem, altijd actueel, voor iedereen bereikbaar</div>
-        <div class="verschil-item">✓ Alles digitaal vastgelegd, direct opzoekbaar</div>
+        <div class="verschil-item">✓ Toolbox-aanwezigheid met een scan, ook voor externen — digitaal vastgelegd en direct opzoekbaar</div>
         <div class="verschil-item">✓ Meldingen gestructureerd, met opvolging en audittrail</div>
         <div class="verschil-item">✓ Rollen en bevoegdheden afgedwongen tot op databaseniveau</div>
         <div class="verschil-item">✓ Compliance-overzicht dat altijd al klaarstaat</div>
@@ -299,11 +307,11 @@
       <div class="module-card"><div class="num">01</div><h3>Meldingen</h3><p>Onveilige situaties, incidenten en verbetervoorstellen — desgewenst anoniem, met opvolging.</p></div>
       <div class="module-card"><div class="num">02</div><h3>Incidenten</h3><p>Veertien wettelijk relevante classificaties, van bijna-ongeval tot dodelijk ongeval — met een automatische herinnering wanneer melding bij de Arbeidsinspectie verplicht is, en een blijvend opvolgingslogboek per incident.</p></div>
       <div class="module-card"><div class="num">03</div><h3>WPI &amp; MBB</h3><p>Werkplekinspecties en managementbetrokkenheid, met kritieke vragen die direct een melding aanmaken.</p></div>
-      <div class="module-card"><div class="num">04</div><h3>Toolboxen</h3><p>Materiaal, aanwezigheidsregistratie en desgewenst een verplichte persoonlijke bevestiging — met optionele controlevragen achteraf.</p></div>
+      <div class="module-card"><div class="num">04</div><h3>Toolboxen</h3><p>Materiaal en aanwezigheid met een QR-scan of code: medewerkers bevestigen zelf met hun telefoon, externen melden zich aan zonder account. Een blanco toolbox voor wat nergens in staat, desgewenst een verplichte bevestiging en controlevragen achteraf. Een handtekening van externen is een keuze van jouw organisatie.</p></div>
       <div class="module-card"><div class="num">05</div><h3>Opleidingen</h3><p>Materiaal met verplichte kijktijd, een toets met slaagdrempel, en automatische herinneringen.</p></div>
       <div class="module-card"><div class="num">06</div><h3>Keuringen</h3><p>Arbeidsmiddelenregister met QR-codes, checklists en bevoegdheid per categorie.</p></div>
       <div class="module-card"><div class="num">07</div><h3>Gevaarlijke stoffen</h3><p>Register met SDS en werkplekinstructiekaarten, inclusief CLP-gevarenpictogrammen.</p></div>
-      <div class="module-card"><div class="num">08</div><h3>Logboeken</h3><p>Vergadernotulen en ploegendienst-overdracht, met acties en deadlines.</p></div>
+      <div class="module-card"><div class="num">08</div><h3>Logboeken</h3><p>Vergadernotulen en ploegendienst-overdracht, met acties en deadlines — te printen of te downloaden, met jouw logo erop.</p></div>
       <div class="module-card"><div class="num">09</div><h3>Locaties</h3><p>In-/uitchecken per project via QR, en een meldpunt voor externen zonder account.</p></div>
     </div>
   </div>
@@ -375,6 +383,10 @@
           <p>Elke verwijdering en afhandeling wordt vastgelegd, doorzoekbaar op datum. Ook een beheerder kan dit logboek niet aanpassen.</p>
         </div>
         <div class="vertrouwen-item">
+          <h4>Jouw data blijft van jou</h4>
+          <p>Exporteer wanneer je wilt naar Excel of CSV, per onderdeel en periode, ook zonder namen. Handtekeningen van externen zijn optioneel, worden alleen bij de toolbox bewaard en na maximaal 2 jaar automatisch verwijderd.</p>
+        </div>
+        <div class="vertrouwen-item">
           <h4>Volledig gescheiden per bedrijf</h4>
           <p>Elke organisatie heeft zijn eigen, volledig afgeschermde omgeving — met gedeelde, wettelijk vastgelegde basisdata waar dat wél logisch is.</p>
         </div>
@@ -428,6 +440,28 @@
 </footer>
 
 <script>
+  const PREVIEW_ICONEN = {"acties": "<path d=\"M3 12h5l2 3h4l2-3h5\"/><path d=\"M5 5h14l2 7v7a1 1 0 01-1 1H4a1 1 0 01-1-1v-7z\"/>", "meldingen": "<path d=\"M4 21V4a1 1 0 011-1h9l5 5v3M4 15h9M4 10h6\"/>", "wpi": "<path d=\"M9 12l2 2 4-4\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/>", "mbb": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 3.5-7 8-7s8 3 8 7\"/>", "toolboxen": "<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M2 21c0-3.5 2.7-6 6-6s6 2.5 6 6M14 21c0-2.8 1.8-5 4.5-5s4.5 2.2 4.5 5\"/>", "opleidingen": "<path d=\"M2 9l10-5 10 5-10 5-10-5z\"/><path d=\"M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5\"/>", "stoffen": "<path d=\"M10 2v6L4.5 18a2 2 0 001.8 3h11.4a2 2 0 001.8-3L14 8V2\"/><path d=\"M8.5 15h7\"/>", "keuringen": "<path d=\"M14.7 6.3a4 4 0 00-5.4 5.4L2 19l3 3 7.3-7.3a4 4 0 005.4-5.4l-2.8 2.8-2-2z\"/>", "logboeken": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><line x1=\"8\" y1=\"8\" x2=\"16\" y2=\"8\"/><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"/><line x1=\"8\" y1=\"16\" x2=\"13\" y2=\"16\"/>", "compliance": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 019 9h-9z\" fill=\"currentColor\" stroke=\"none\"/>", "incidenten": "<path d=\"M12 2L1 21h22L12 2z\"/><line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"14\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/>", "personeel": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2\"/><circle cx=\"17.5\" cy=\"8.5\" r=\"2.4\"/><path d=\"M16 13.6c2.9.3 5 2.6 5 5.7\"/>", "groepen": "<circle cx=\"8\" cy=\"9\" r=\"3\"/><circle cx=\"16\" cy=\"9\" r=\"3\"/><path d=\"M2.5 21c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M10.5 21c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6\"/>", "locaties": "<path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "wpibeheer": "<path d=\"M9 12l2 2 4-4\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/>", "export": "<path d=\"M12 3v12\"/><path d=\"M7 10l5 5 5-5\"/><path d=\"M4 19h16\"/>", "instellingen": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z\"/>", "auditlog": "<path d=\"M9 11l2 2 4-4\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2.5\"/><line x1=\"7\" y1=\"7\" x2=\"7.01\" y2=\"7\"/>"};
+  const PREVIEW_KLEUREN = ['#3FB8AF','#E2725B','#5B8DEF','#E8A33D','#8E6BC1','#4FB477','#C15B8E','#6B9BC1','#B57A10'];
+  const PREVIEW_TEGELS = {
+    frontend: [['Mijn Acties','acties'],['Meldingen','meldingen'],['WPI','wpi'],['MBB','mbb'],['Toolboxen','toolboxen'],['Opleidingen','opleidingen'],['Stoffen','stoffen'],['Keuringen','keuringen'],['Logboeken','logboeken']],
+    backend: [['Compliance','compliance'],['Incidenten','incidenten'],['Personeel','personeel'],['Groepen','groepen'],['Locaties','locaties'],['WPI & MBB','wpibeheer',1],['Toolboxen','toolboxen',1],['Opleidingen','opleidingen',1],['Stoffen','stoffen',0],['Keuringen','keuringen',1],['Logboeken','logboeken',0],['Data exporteren','export'],['Instellingen','instellingen'],['Audittrail','auditlog']]
+  };
+  function zetOmgeving(o){
+    document.getElementById('btnMedewerkers').classList.toggle('actief', o === 'frontend');
+    document.getElementById('btnBeheer').classList.toggle('actief', o === 'backend');
+    document.getElementById('previewTegels').innerHTML = PREVIEW_TEGELS[o].map(function(t, i){
+      var k = PREVIEW_KLEUREN[i % PREVIEW_KLEUREN.length];
+      var badge = (o === 'frontend' && i === 0) ? '<span class="tegel-badge-preview uitroep">!</span><span class="tegel-badge-preview">3</span>' : '';
+      if(o === 'backend' && t[1] === 'incidenten'){
+        badge = '<span class="tegel-badge-preview" style="right:12px">!</span>' +
+                '<span class="tegel-badge-preview" style="right:38px">2</span>' +
+                '<span class="tegel-badge-preview" style="right:68px; background:#2f6fe5">5</span>';
+      }
+      return '<div class="tegel">' + badge + '<div class="tegel-icon" style="background:' + k + '22; color:' + k + ';"><svg viewBox="0 0 24 24" stroke="currentColor">' + PREVIEW_ICONEN[t[1]] + '</svg></div><div class="tegel-naam">' + t[0].replace(/&/g,'&amp;') + '</div>' +
+        (o === 'backend' && t.length > 2 ? '<div class="tegel-status ' + (t[2] ? 'zichtbaar' : 'verborgen-status') + '">' + (t[2] ? 'Zichtbaar voor medewerkers' : 'Niet zichtbaar voor medewerkers') + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  zetOmgeving('frontend');
   function zetWeergave(modus){
     const el = document.getElementById('productPreview');
     el.classList.remove('licht', 'donker');
