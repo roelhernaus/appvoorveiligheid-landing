@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afspraken over gegevens — AppVoorVeiligheid</title>
+<meta name="description" content="Hoe AppVoorVeiligheid omgaat met de gegevens van jouw organisatie.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  @font-face{ font-family:'Oswald'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/oswald-latin-600-normal.woff2') format('woff2'); }
+  @font-face{ font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face{ font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/inter-latin-700-normal.woff2') format('woff2'); }
+  :root{ --bg:#f4f5f3; --card:#fff; --border:#e2e3df; --text:#1c1d1b; --text-soft:#5a5c57; --accent:#2f6f5e; --accent-dark:#204d41; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:'Inter',sans-serif; color:var(--text); background:var(--bg); line-height:1.6; padding-bottom:calc(48px + env(safe-area-inset-bottom)); }
+  h1,h2{ font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:-.01em; }
+  a{ color:var(--accent-dark); }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 24px; }
+  header{ border-bottom:1px solid var(--border); background:var(--bg); }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+  .merk{ display:flex; align-items:center; gap:10px; font-family:'Oswald',sans-serif; font-weight:600; font-size:17px; text-decoration:none; color:var(--text); }
+  .merk img{ width:34px; height:34px; border-radius:8px; }
+  .terug{ font-size:14px; font-weight:700; text-decoration:none; }
+  h1{ font-size:clamp(30px,5vw,42px); margin:48px 0 8px; }
+  .datum{ font-size:13px; color:var(--text-soft); margin-bottom:32px; }
+  h2{ font-size:22px; margin:36px 0 10px; }
+  p,li{ font-size:15px; margin-bottom:10px; overflow-wrap:break-word; }
+  ul{ padding-left:22px; margin-bottom:10px; }
+  .kader{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:16px 0; font-size:15px; }
+  table{ width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin:12px 0; font-size:14px; }
+  th,td{ overflow-wrap:anywhere; hyphens:auto; text-align:left; padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th{ background:#eceee9; font-weight:700; }
+  tr:last-child td{ border-bottom:0; }
+  @media (max-width:640px){ th,td{ padding:8px 10px; } }
+  .afspraken-lijst{ display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:20px; }
+  .afspraak{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
+  .afspraak h4{ font-size:15px; font-weight:700; margin-bottom:8px; font-family:'Inter',sans-serif; }
+  .afspraak p{ font-size:14px; color:var(--text-soft); }
+  .subverwerkers{ margin-top:40px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 24px 8px; }
+  .subverwerkers h4{ font-size:15px; font-weight:700; margin-bottom:4px; font-family:'Inter',sans-serif; }
+  .subverwerkers .sub-intro{ font-size:13px; color:var(--text-soft); margin-bottom:12px; }
+  .sub-rij{ display:grid; grid-template-columns:180px 1fr; gap:16px; padding:12px 0; border-top:1px solid var(--border); font-size:14px; }
+  .sub-rij b{ font-weight:700; }
+  .sub-rij span{ color:var(--text-soft); }
+  .sectie-link{ margin-top:24px; font-size:14px; }
+  .sectie-link a{ color:var(--accent-dark); font-weight:700; }
+  .sectie-link{ margin-top:28px; }
+  @media (max-width:640px){ .sub-rij{ grid-template-columns:1fr; gap:2px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="merk" href="index.html"><img src="logo.png" alt="">AppVoorVeiligheid</a>
+    <a class="terug" href="index.html">← Terug naar de website</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Zo gaan we met jouw gegevens om</h1>
+  <div class="datum">Laatst bijgewerkt: 27 december 2026</div>
+  <p style="margin-bottom:24px">Kort en zonder kleine lettertjes. De volledige tekst staat in de privacyverklaring.</p>
+
+        <div class="afspraken-lijst">
+      <div class="afspraak">
+        <h4>Jouw gegevens blijven van jou</h4>
+        <p>We gebruiken ze niet voor eigen doelen, delen ze niet met anderen en verkopen ze niet.</p>
+      </div>
+      <div class="afspraak">
+        <h4>Jij blijft verantwoordelijk, wij faciliteren</h4>
+        <p>Jouw organisatie bepaalt welke gegevens je vastlegt en waarom. Wij zijn de verwerker en leggen dat vast in een verwerkersovereenkomst.</p>
+      </div>
+      <div class="afspraak">
+        <h4>Jij beslist wat er wordt vastgelegd</h4>
+        <p>Of externen bij een toolbox moeten tekenen, is bijvoorbeeld een instelling per organisatie.</p>
+      </div>
+      <div class="afspraak">
+        <h4>Weggaan kan altijd</h4>
+        <p>Je kunt zelf exporteren. Na het einde van het contract blijft je omgeving 12 maanden bewaard, voor het geval je terugkomt. Daarna verwijderen we de gegevens, nadat je daarover een mail hebt gekregen. Wil je het eerder weg, dan regelen we dat op verzoek.</p>
+      </div>
+      <div class="afspraak">
+        <h4>Gehost op ISO 27001-servers in de EU</h4>
+        <p>Onze gegevens staan in ISO 27001-gecertificeerde datacenters in Ierland. Verkeer is versleuteld en elke organisatie ziet alleen de eigen gegevens.</p>
+      </div>
+    </div>
+    <div class="subverwerkers">
+      <h4>Welke partijen gebruiken we?</h4>
+      <div class="sub-intro">De volledige en actuele lijst staat in de verwerkersovereenkomst.</div>
+      <div class="sub-rij"><b>Supabase</b><span>Database, inloggen en opslag van bestanden. Regio: Ierland (EU).</span></div>
+      <div class="sub-rij"><b>GitHub</b><span>Het tonen van de pagina's van de app. Bevat geen klantgegevens.</span></div>
+      <div class="sub-rij"><b>Strato</b><span>E-mail: het versturen van uitnodigingen en meldingen. Regio: Duitsland (EU).</span></div>
+    </div>
+    <p class="sectie-link"><a href="privacy.html">Lees de volledige privacyverklaring →</a></p>
+  
+</main>
+</body>
+</html>
